@@ -11,12 +11,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-@Service
-public class MenuService implements IMenuService{
+@Service("primary")
+public class DeliverOnhouseServiceImpl implements DeliveryService {
 
     private final MenuRepository repository;
 
-    public MenuService(MenuRepository repository){
+    public DeliverOnhouseServiceImpl(MenuRepository repository){
         this.repository = repository;
     }
 
@@ -37,5 +37,4 @@ public class MenuService implements IMenuService{
         order.setTimeDelivered(request.getTimeDelivered());
         repository.save(order);
     }
-
 }
