@@ -2,27 +2,35 @@ package com.karinderya.KarinderyaApi.controller;
 
 import com.karinderya.KarinderyaApi.model.dto.DeliveryDetailRequest;
 import com.karinderya.KarinderyaApi.model.entity.Meal;
-import com.karinderya.KarinderyaApi.model.entity.delivery.DeliveryDetails;
-import com.karinderya.KarinderyaApi.service.IMenuService;
+import com.karinderya.KarinderyaApi.service.DeliveryService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/menu")
 public class MenuController {
 
-    private IMenuService service;
-    public MenuController(IMenuService service){
+    private DeliveryService service;
+    private final Map<String, DeliveryService> services;
+    public MenuController(DeliveryService service,Map<String, DeliveryService> services){
         this.service = service;
+        this.services = services;
     }
 
     @PostMapping
-    public ResponseEntity<DeliveryDetailRequest> addOrder(@RequestBody DeliveryDetailRequest request){
+    public ResponseEntity<DeliveryDetailRequest> addOrder(@RequestBody DeliveryDetailRequest request, @RequestParam String param){
+        service = services.get(param);
+        if(service == null){
+            throw new RuntimeException("Error adding order");
+        }
         service.addOrder(request);
         return new ResponseEntity<>(request,HttpStatus.OK);
     }
