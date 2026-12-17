@@ -2,6 +2,7 @@ package com.karinderya.KarinderyaApi.service;
 
 import com.karinderya.KarinderyaApi.model.dto.requests.DeliveryDetailRequest;
 import com.karinderya.KarinderyaApi.model.dto.requests.DeliveryOrderItemRequest;
+import com.karinderya.KarinderyaApi.model.dto.requests.UpdateOrderStatusRequest;
 import com.karinderya.KarinderyaApi.model.dto.response.DeliveryDetailResponse;
 import com.karinderya.KarinderyaApi.model.dto.response.DeliveryOrderItemResponse;
 import com.karinderya.KarinderyaApi.model.entity.delivery.DeliveryDetails;
@@ -68,6 +69,15 @@ public class DeliverOnhouseServiceImpl implements DeliveryService {
             orderItemsResponse.add(orderItemResponse);
         }
         return orderItemsResponse;
+    }
+
+    @Override
+    public void updateOrderStatus(UpdateOrderStatusRequest req, Long id) {
+        DeliveryDetails item = repository.findById(id).orElseThrow(
+                () -> new RuntimeException("Error getting item"));
+
+        item.setDeliveryStatus(req.getDeliveryStatus());
+        repository.save(item);
     }
 
 }
