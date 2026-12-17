@@ -1,7 +1,7 @@
 package com.karinderya.KarinderyaApi.controller;
 
-import com.karinderya.KarinderyaApi.model.dto.DeliveryDetailRequest;
-import com.karinderya.KarinderyaApi.model.entity.Meal;
+import com.karinderya.KarinderyaApi.model.dto.requests.DeliveryDetailRequest;
+import com.karinderya.KarinderyaApi.model.dto.response.DeliveryDetailResponse;
 import com.karinderya.KarinderyaApi.service.DeliveryService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -36,7 +37,7 @@ public class MenuController {
     }
 
     @GetMapping
-    public ResponseEntity<Meal> getMenu(){
-        return new ResponseEntity<>(new Meal(),HttpStatus.OK);
+    public ResponseEntity<List<DeliveryDetailResponse>> getMenu(){
+        return new ResponseEntity<>(service.getOrders(),HttpStatus.OK);
     }
 }
