@@ -1,4 +1,4 @@
-package com.karinderya.KarinderyaApi.model.dto;
+package com.karinderya.KarinderyaApi.model.dto.requests;
 
 import java.math.BigDecimal;
 

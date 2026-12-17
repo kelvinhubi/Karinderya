@@ -1,6 +1,5 @@
-package com.karinderya.KarinderyaApi.model.dto;
+package com.karinderya.KarinderyaApi.model.dto.requests;
 
-import com.karinderya.KarinderyaApi.model.entity.delivery.DeliveryOrderItem;
 import java.time.LocalDateTime;
 import java.util.List;
 

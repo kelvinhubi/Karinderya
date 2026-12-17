@@ -1,16 +1,15 @@
 package com.karinderya.KarinderyaApi.model.entity;
 
-import jakarta.persistence.CascadeType;
+import com.karinderya.KarinderyaApi.model.dto.requests.AccountLoginRequest;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name="accounts")
+@Table(name = "accounts")
 public class Accounts {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -18,7 +17,13 @@ public class Accounts {
     private String username;
     private String password;
 
-    public Accounts(){}
+    public Accounts() {
+    }
+
+    public Accounts(AccountLoginRequest req) {
+        this.username = req.getUsername();
+        this.password = req.getPassword();
+    }
 
     public String getUsername() {
         return username;

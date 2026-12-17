@@ -1,4 +1,4 @@
-package com.karinderya.KarinderyaApi.model.dto;
+package com.karinderya.KarinderyaApi.model.dto.requests;
 
 public class AccountLoginRequest {
     private String username;
