@@ -1,0 +1,14 @@
+{
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Spring Boot-KarinderyaApiApplication<com.karinderya-KarinderyaApi>",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "com.karinderya.KarinderyaApi.KarinderyaApiApplication",
+      "projectName": "com.karinderya-KarinderyaApi",
+      "args": "",
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ]
+}
